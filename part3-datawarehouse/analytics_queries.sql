@@ -99,3 +99,5 @@ GROUP BY
     customer_segment
 ORDER BY
     total_revenue DESC;
+
+-- Final version of OLAP analytics queries
