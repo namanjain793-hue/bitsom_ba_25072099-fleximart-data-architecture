@@ -1,0 +1,89 @@
+Data Quality Report
+Project: FlexiMart ETL Pipeline
+Task: 1.1 – Database Design and ETL Implementation
+
+-----------------------------------------
+1. Source Files Processed
+-----------------------------------------
+
+1. customers_raw.csv
+2. products_raw.csv
+3. sales_raw.csv
+
+-----------------------------------------
+2. Records Processed
+-----------------------------------------
+
+Customers:
+- Total records processed: 33
+- Final records loaded: 33
+
+Products:
+- Total records processed: 20
+- Final records loaded: 20
+
+Sales:
+- Total records processed: 41
+- Final records loaded into orders and order_items: 41
+
+-----------------------------------------
+3. Data Quality Issues Identified
+-----------------------------------------
+
+Customers Data Issues:
+- Duplicate customer records based on customer_id
+- Missing email addresses
+- Inconsistent phone number formats
+- Invalid or missing registration dates
+
+Products Data Issues:
+- Missing product prices
+- Inconsistent category naming (case and spacing)
+- Missing stock quantities
+- Duplicate product records based on product_id
+
+Sales Data Issues:
+- Inconsistent date formats
+- Missing customer_id or product_id references
+- Invalid quantity and unit_price values
+
+-----------------------------------------
+4. Data Cleaning and Transformation Actions
+-----------------------------------------
+
+Customers:
+- Duplicate records were removed using customer_id as the unique identifier
+- Missing email values were handled by generating placeholder emails using customer_id
+  (e.g., c001@fleximart.com) to satisfy NOT NULL and UNIQUE constraints
+- Phone numbers were standardized to the format +91-XXXXXXXXXX
+- Invalid registration dates were converted to NULL
+
+Products:
+- Duplicate records were removed using product_id
+- Category names were standardized using title case
+- Missing stock quantities were filled with default value 0
+- Missing product prices were derived from sales data using the average unit_price
+  for each product_id
+
+Sales:
+- transaction_date was standardized to YYYY-MM-DD format
+- Rows with missing critical fields (transaction_date, customer_id, product_id,
+  quantity, unit_price) were removed
+- Quantity and unit_price were converted to numeric values
+
+-----------------------------------------
+5. Database Loading Summary
+-----------------------------------------
+
+- All cleaned data was successfully loaded into PostgreSQL
+- Surrogate keys were automatically generated using auto-increment primary keys
+- Referential integrity was maintained using foreign key relationships
+- Sales data was split into orders and order_items tables following normalization rules
+
+-----------------------------------------
+6. Final Outcome
+-----------------------------------------
+
+The ETL pipeline successfully transformed raw CSV files with multiple data quality
+issues into a clean, structured relational database. All constraints were satisfied,
+and the final dataset is suitable for analytical and business queries.
