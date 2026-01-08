@@ -60,3 +60,5 @@ Execute the scripts in the following order:
 mysql -u root -p fleximart_dw < warehouse_schema.sql
 mysql -u root -p fleximart_dw < warehouse_data.sql
 mysql -u root -p fleximart_dw < analytics_queries.sql
+
+_Data warehouse implementation reviewed and verified._
